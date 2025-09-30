@@ -11,8 +11,8 @@ export default function Login() {
     const handleLogin = async (e) => {
         e.preventDefault();
         try {
-            await api.post("/auth/login", { username, password });
-            navigate("/upload");
+            await api.post("/api/auth/login", { username, password });
+            navigate("/api/upload");
         } catch (err) {
             setError("Invalid username or password", err);
         }

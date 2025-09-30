@@ -2,6 +2,11 @@ import { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts";
 import api from "../api/api";
 
+const apiBaseUrl = import.meta.env.LOCAL_API_BASE_URL;
+if (apiBaseUrl) {
+    api.defaults.baseURL = apiBaseUrl;
+}
+
 export default function Dashboard() {
     const [chartData, setChartData] = useState([]);
     const [claims, setClaims] = useState([]);
