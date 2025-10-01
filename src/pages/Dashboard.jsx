@@ -14,10 +14,10 @@ export default function Dashboard() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const metricsRes = await api.get("/metrics?tenant=default");
+                const metricsRes = await api.get("/api/metrics?tenant=default");
                 setChartData(metricsRes.data);
 
-                const claimsRes = await api.get("/claims?tenant=default");
+                const claimsRes = await api.get("api/claims?tenant=default");
                 setClaims(claimsRes.data);
             } catch (err) {
                 console.error(err);

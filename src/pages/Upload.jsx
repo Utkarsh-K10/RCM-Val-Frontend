@@ -20,7 +20,7 @@ export default function Upload() {
             formData.append("medical", medFile);
             formData.append("tenant", tenant);
 
-            await api.post("/upload", formData, {
+            await api.post("/api/upload", formData, {
                 headers: { "Content-Type": "multipart/form-data" },
             });
 
